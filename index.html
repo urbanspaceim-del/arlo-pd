@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2f6f4f">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PD Revision">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<title>Arlo's Product Design revision: Timber</title>
+<meta name="claude:search" content="A calm revision checklist web page for A-Level Product Design. A home screen lists topics; the Timber topic is a path of steps in three one-hour blocks, each with a why-it-matters line, a book page reference, flashcard prompts and a tick box that saves in the browser. Looks like a simple study planner with cards.">
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#222;--mute:#666;--acc:#2f6f4f;--acc2:#e8f1ec;--line:#ddd8cc;--warn:#b5651d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right)) calc(90px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+body{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+h1{font-size:1.5rem;margin:.4em 0 .2em}h2{font-size:1.2rem;margin:0 0 .3em}
+.sub{color:var(--mute);margin:0 0 16px}
+button,.btn{font:inherit;cursor:pointer}
+.link{background:none;border:0;color:var(--acc);padding:12px 0;min-height:44px;font-weight:600}
+.topic{min-height:60px;display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:8px 0}
+.topic.live{border-color:var(--acc);border-width:2px}
+.topic.soon{color:#999;cursor:default}
+.tabs.sticky{position:sticky;bottom:0;background:var(--bg);padding:8px 0 calc(8px + env(safe-area-inset-bottom));margin:0}
+.tag{font-size:.8rem;border-radius:20px;padding:2px 10px;background:#eee;color:#777;white-space:nowrap}
+.live .tabs.sticky{position:sticky;bottom:0;background:var(--bg);padding:8px 0 calc(8px + env(safe-area-inset-bottom));margin:0}
+.tag{background:var(--acc2);color:var(--acc);font-weight:600}
+.bar{height:10px;background:#e4e0d4;border-radius:6px;overflow:hidden;margin:6px 0 14px}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:12px 0}
+.plan ol{margin:.3em 0 0;padding-left:1.2em}
+.tabs{display:flex;gap:8px;margin:14px 0}
+.tabs button{flex:1;min-height:48px;padding:10px 6px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.step{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--acc);border-radius:12px;padding:14px 16px;margin:14px 0}
+.step.done{opacity:.65;border-left-color:#aaa}
+.step.maths{border-left-color:var(--warn)}
+.head{display:flex;gap:12px;align-items:flex-start}
+.head input{width:34px;height:34px;margin-top:0;accent-color:var(--acc);flex:none}
+.num{font-size:.85rem;color:var(--mute);font-weight:600}
+.why{background:var(--acc2);border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.ref{font-size:.9rem;color:var(--mute);margin:4px 0 8px}
+.cards{list-style:none;padding:0;margin:0;counter-reset:c}
+.cards li{counter-increment:c;padding:9px 0 9px 34px;border-top:1px solid #eee;position:relative}
+.cards li:before{content:counter(c);position:absolute;left:0;top:9px;width:24px;height:24px;border-radius:50%;background:#eee;font-size:.8rem;text-align:center;line-height:24px;font-weight:600}
+.look{display:block;font-size:.85rem;color:var(--mute)}
+.mine{background:#fff7e8;border:1px solid #ecd9ae;border-radius:12px;padding:14px 16px;margin:14px 0}
+.mine textarea{width:100%;min-height:80px;font:inherit;border:1px solid var(--line);border-radius:8px;padding:8px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;font-size:.85rem;margin:8px 0}
+.flow div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 2px}
+.flow b{display:block;font-size:1.05rem}
+.foot{margin-top:30px;font-size:.85rem;color:var(--mute)}
+.foot button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;color:var(--mute)}
+</style></head><body><main id="app"></main>
+<script>
+const TOPICS=["Timber","Joining processes and lamination","Polymers","Composites","Packaging board and printing","CAD/CAM/CNC","Automated handling and robotics","Offshore manufacturing","Circular economy","Ergonomics and anthropometrics","Form and function","Drawing translations","Art movements","Copyright","Mathematical skills"];
+const STEPS=[
+{id:"s1",n:"1",t:"Kinds of wood",b:"A",why:"Exam questions give you a product and ask you to name a wood. You can only do that if you know the main woods and what each is like.",ref:"Revision guide p13 (Tables 1.1 and 1.2)",cards:[
+["What is a hardwood? What is a softwood? Which is usually cheaper, and why?","Woods, p13"],
+["Oak: two properties and two uses. Why can oak damage steel screws?","Table 1.1"],
+["Mahogany and beech: a property and a use for each.","Table 1.1"],
+["Jelutong and balsa: a property and a use for each.","Table 1.1"],
+["Pine (redwood): two properties and two uses.","Table 1.2"],
+["Cedar and larch: a property and a use for each. Why can cedar corrode some metals?","Table 1.2"]]},
+{id:"s2",n:"2",t:"Which wood for which job",b:"A",why:"The big marks come from choosing the right wood and saying why. Always name the wood and give a property.",ref:"Revision guide p13, and exam practice Q1 and Q4 on p135",cards:[
+["Which woods suit outdoor use, and why?","Tables 1.1 and 1.2"],
+["Which wood would you pick for a cheap, light model, and why?","Table 1.1"],
+["Which wood would you pick for quality indoor furniture, and why?","Table 1.1"],
+["Beech or pine for a child's toy: which is better, and why?","Exam practice Q4, p135"]]},
+{id:"s2b",n:"2b",t:"Manufactured boards",b:"B",why:"Most flat-pack furniture is made from boards, not solid wood. Examiners love 'why a board, not solid wood'.",ref:"Revision guide p18 (Table 1.8) and p26",cards:[
+["What is a manufactured board? Why use one instead of solid wood?","p18"],
+["MDF: what is it made from? Two properties and two uses.","Table 1.8"],
+["Chipboard and hardboard: what is each made from? A use for each.","Table 1.8"],
+["Plywood: how is it made? Why an odd number of layers?","Table 1.8"],
+["What size do board sheets come in? (Hint: 1220 x 2440 mm.)","p26"]]},
+{id:"s3",n:"3",t:"Sourcing and seasoning",b:"B",why:"Wood has to come from somewhere and be dried before use. These are easy marks if you know the words.",ref:"Revision guide p25 (seasoning), p93 (FSC)",cards:[
+["What is seasoning? Name the two ways it is done.","Woods, p25"],
+["Which problems does seasoning prevent?","p25"],
+["What does the Forest Stewardship Council (FSC) do? Why does it matter?","Ch 9.1, p93"],
+["Why is plantation softwood more sustainable than cutting old hardwood?","p93"]]},
+{id:"s4",n:"4",t:"How wood behaves",b:"C",why:"Wood is not the same in every direction, and it changes with the weather. This explains why joints, boards and finishes are designed the way they are.",ref:"Revision guide p25 and p32",cards:[
+["Why is wood strong along the grain but weaker across it?","p25"],
+["What does humidity do to wood? What problem does it cause?","p25"],
+["Why does the direction of the grain matter when you cut a part?","p25"],
+["Name two machines or tools used to shape wood and what each does.","Machining wood, p32"]]},
+{id:"s5",n:"5",t:"Finishes",b:"C",why:"Finishing protects wood from moisture and wear and makes it look good. Explain both in an answer.",ref:"Revision guide p46 (paint and varnish), p48 (oil)",cards:[
+["Varnish: how is it applied? One advantage and one disadvantage.","Table 3.13, p46"],
+["Oil: how is it applied? One advantage and one disadvantage.","p48"],
+["Paint: how is it applied? When would you choose it over varnish?","p46"],
+["Why is wood finished before it is used outdoors?","p46"]]},
+{id:"s6",n:"6",t:"Maths for timber",b:"C",maths:1,why:"Maths marks are the easiest to lose and the easiest to win. Practise these with numbers.",ref:"Maths book p30, p33, p40 to 42, p55",cards:[
+["Area: a table top is 1200 mm x 800 mm. What is its area in m2? Why do you need it to buy a finish?","Maths p33"],
+["A 1220 x 2440 mm sheet is 2.98 m2. If your parts use 2.5 m2, what is the % waste?","Maths p30 and p40"],
+["Write the density formula. How do you find the mass of a part from its volume?","Maths p55"],
+["Worked example: the stool, and the waste from it.","Maths p41"]]}
+];
+const BLOCKS={A:"Block A: kinds and jobs",B:"Block B: boards and sourcing",C:"Block C: behaviour, finishes, maths and my product"};
+let store={};try{store=JSON.parse(localStorage.getItem("arlo-pd")||"{}")}catch(e){}
+function save(){try{localStorage.setItem("arlo-pd",JSON.stringify(store))}catch(e){}}
+const app=document.getElementById("app");
+let view="home",blk=(store.blk||"A");
+function stepsFor(b){return STEPS.filter(s=>s.b===b)}
+function pct(){const ids=STEPS.map(s=>s.id);return Math.round(100*ids.filter(i=>store[i]).length/ids.length)}
+function home(){
+app.innerHTML=`<h1>Product Design revision</h1><p class="sub">Pick a topic. Tick off each step as you finish it.</p>`+
+TOPICS.map((t,i)=>i==0?`<button class="topic live" onclick="go('timber')"><span><b>1. ${t}</b><br><small>${pct()}% done</small></span><span class="tag">Open</span></button>`:`<div class="topic soon"><span>${i+1}. ${t}</span><span class="tag">Coming soon</span></div>`).join("")+foot();}
+function stepHTML(s){const d=store[s.id];return `<section class="step ${d?"done":""} ${s.maths?"maths":""}"><div class="head"><input type="checkbox" ${d?"checked":""} onchange="tick('${s.id}',this.checked)" aria-label="Done"><div><div class="num">STEP ${s.n}</div><h2>${s.t}</h2></div></div>
+<div class="why"><b>Why it matters:</b> ${s.why}</div><div class="ref">Read: ${s.ref}</div>
+<p style="margin:6px 0 2px"><b>Write these on cards:</b></p><ol class="cards">${s.cards.map(c=>`<li>${c[0]}<span class="look">Look for: ${c[1]}</span></li>`).join("")}</ol></section>`}
+function mine(){const v=(store.mine||"").replace(/</g,"&lt;");return `<section class="mine"><div class="num">MY PRODUCT</div><h2>Link Timber to my NEA product</h2>
+<div class="why" style="background:#fdeccb">Why it matters: your NEA product was marked at B. Using real reasons from your own project makes exam answers stronger.</div>
+<p>Write your answers here (they save on this device):</p>
+<ol><li>Which wood or board did I use, and why that one?</li><li>How did I finish it, and why?</li><li>What would I change after revising Timber?</li></ol>
+<textarea oninput="store.mine=this.value;save()">${v}</textarea></section>`}
+function timber(){
+store.blk=blk;save();
+const list=stepsFor(blk);
+app.innerHTML=`<button class="link" onclick="go('home')">&larr; All topics</button><h1>Timber</h1>
+<div class="bar"><i style="width:${pct()}%"></i></div><p class="sub">${pct()}% done. Three one-hour blocks. Pick the next one.</p>
+<div class="tabs">${["A","B","C"].map(b=>`<button class="${b==blk?"on":""}" onclick="blk='${b}';timber()">Block ${b}</button>`).join("")}</div>
+<div class="plan"><b>${BLOCKS[blk]}</b>
+<div class="flow"><div><b>5</b>min flip old cards</div><div><b>20</b>min write cards</div><div><b>5</b>min break</div><div><b>20</b>min write cards</div></div>
+Aim for about 6 to 8 cards in the sitting. Steps in this block: ${list.map(s=>s.n).join(", ")}${blk=="C"?" and My product":""}.</div>`+
+list.map(stepHTML).join("")+(blk=="C"?mine():"")+
+`<div class="tabs sticky">${blk!="A"?`<button onclick="blk='${blk=="C"?"B":"A"}';timber();scrollTo(0,0)">&larr; Previous block</button>`:""}${blk!="C"?`<button onclick="blk='${blk=="A"?"B":"C"}';timber();scrollTo(0,0)">Next block &rarr;</button>`:""}</div>`+foot();}
+function foot(){return `<div class="foot">Ticks save on this device only. <button onclick="if(this.dataset.s){store={};save();go(view)}else{this.dataset.s=1;this.textContent='Tap again to clear all ticks'}">Reset ticks</button></div>`}
+function tick(id,v){store[id]=v;save();timber()}
+function go(v){view=v;scrollTo(0,0);if(location.hash!=="#"+v)history.pushState(null,"","#"+v);v=="home"?home():timber()}
+addEventListener("popstate",()=>{view=location.hash=="#timber"?"timber":"home";view=="home"?home():timber()});
+view=location.hash=="#timber"?"timber":"home";view=="home"?home():timber();
+</script></body></html>
